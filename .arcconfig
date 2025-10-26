@@ -1,0 +1,6 @@
+{
+    "phabricator.uri": "https://we.phorge.it/",
+    "load": [
+        ".pinterest-linters"
+    ]
+}
