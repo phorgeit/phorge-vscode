@@ -2,8 +2,8 @@
 	"name": "phorge",
 	"displayName": "Phorge",
 	"description": "VSCode support for developing Phorge",
-	"publisher": "avive",
-	"version": "0.1",
+	"publisher": "phorge",
+	"version": "1.0.0",
 	"engines": {
 		"vscode": "^1.100.0"
 	},
@@ -24,77 +24,37 @@
 	"main": "./out/extension.js",
 	"contributes": {
 		"menus": {
-			"editor/title/context": [
-				{
-					"command": "arc-vscode.browseFile"
-				}
-			],
-			"editor/title": [
-				{
-					"command": "arc-vscode.browseFile"
-				}
-			],
-			"explorer/context": [
-				{
-					"command": "arc-vscode.browseFile"
-				}
-			]
+
 		},
 		"commands": [
 			{
-				"command": "arc-vscode.browseFile",
-				"title": "Browse in Diffusion",
+				"command": "phorge-vscode.liberate",
+				"title": "Run arc-liberate",
 				"category": "arc",
-				"icon": "$(account)"
-			},
-			{
-				"command": "arc-vscode.clearLint",
-				"title": "Clear all arc-lint messages",
-				"category": "arc"
-			},
-			{
-				"command": "arc-vscode.lintEverything",
-				"title": "arc lint --everything",
-				"category": "arc"
+				"icon": "$(extensions-refresh)"
 			}
+
 		],
 		"configuration": {
-			"title": "Arcanist",
+			"title": "Phorge",
 			"properties": {
-				"arc-vscode.lint.maxDiagnosticsLevel": {
+				"phorge-vscode.liberate.command": {
 					"type": "string",
-					"default": "error",
-					"enum": [
-						"error",
-						"warning",
-						"info",
-						"hint"
-					],
-					"description": "The maximum level a lint can appear at."
+					"default": "liberate",
+					"description": "Change how \"arc liberate\" is triggered."
 				}
 			}
-		},
-		"languages": [
-			{
-				"id": "json",
-				"extensions": [
-					".arcconfig",
-					".arclint",
-					".arcrc",
-					".arcunit"
-				]
-			}
-		]
+		}
 	},
-	"homepage": "https://we.phorge.it/tag/arc-vscode/",
+	"homepage": "https://we.phorge.it/tag/phorge-vscode/",
 	"repository": {
 		"type": "git",
-		"url": "https://we.phorge.it/source/arc-vscode.git"
+		"url": "https://we.phorge.it/source/phorge-vscode.git"
 	},
 	"scripts": {
 		"vscode:prepublish": "npm run compile",
 		"compile": "tsc -p ./",
-		"package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/avivey/arc-vscode/master --no-gitHubIssueLinking",
+		"package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/phorgeit/phorge-vscode/master --no-gitHubIssueLinking",
 		"lint": "eslint src --ext ts",
 		"watch": "tsc -watch -p ./"
 	},
@@ -108,7 +68,7 @@
 		"@typescript-eslint/eslint-plugin": "^8.43.0",
 		"@typescript-eslint/parser": "^8.43.0",
 		"@vscode/test-electron": "^2.5.2",
-		"@vscode/vsce": "^3.6.0",
+		"@vscode/vsce": "^3.6.2",
 		"eslint": "^9.35.0",
 		"glob": "^11.0",
 		"typescript": "^5.9.2"

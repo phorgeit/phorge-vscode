@@ -1,50 +1,19 @@
 import * as vscode from 'vscode';
-import * as lint from './arc_lint';
-import * as browse from './arc_browse';
-import * as hovercard from './hovercard';
+import * as liberate from './arc_liberate';
+import * as spellcheck from './spellcheck';
 
 export function activate(context: vscode.ExtensionContext) {
-	const log = vscode.window.createOutputChannel("arcanist");
 
-	const diagnostics = vscode.languages.createDiagnosticCollection('arc lint');
-
-	lint.setup(log, diagnostics);
-	browse.setup(log);
-
-	function d(disposable: vscode.Disposable) {
+	function d<T extends vscode.Disposable>(disposable: T) {
 		context.subscriptions.push(disposable);
-	}
-	d(diagnostics);
-	d(log);
-
-	d(hovercard.register());
-
-	d(vscode.commands.registerCommand("arc-vscode.browseFile", browse.browseFile));
-
-	d(vscode.commands.registerCommand('arc-vscode.clearLint', () => diagnostics.clear()));
-	d(vscode.commands.registerCommand('arc-vscode.lintEverything', lint.lintEverything));
-
-	d(vscode.workspace.onDidSaveTextDocument(onTextDocumentEvent));
-	d(vscode.workspace.onDidOpenTextDocument(onTextDocumentEvent));
-	d(vscode.workspace.onDidChangeConfiguration(onChangeConfig));
-
-	if (vscode.window.activeTextEditor) {
-		lint.lintFile(vscode.window.activeTextEditor.document);
+		return disposable;
 	}
 
-	d(vscode.workspace.onDidCloseTextDocument(document => diagnostics.delete(document.uri)));
+	const log = d(vscode.window.createOutputChannel("phorge"));
 
-	function onTextDocumentEvent(document: vscode.TextDocument) {
-		lint.lintFile(document);
-	}
+	context.subscriptions.push(...liberate.setup(log));
 
+	spellcheck.register(context);
 }
 
 export function deactivate() { }
-
-function onChangeConfig(e: vscode.ConfigurationChangeEvent) {
-	if (!e.affectsConfiguration('arc-vscode.lint')) {
-		return;
-	}
-	lint.updateLintSeverityMap();
-}

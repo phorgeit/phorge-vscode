@@ -1,0 +1,11 @@
+{
+    "dictionaryDefinitions": [
+        {
+            "name": "phorge",
+            "path": "./phorge-words.txt"
+        }
+    ],
+    "dictionaries": [
+        "phorge"
+    ]
+}
