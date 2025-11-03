@@ -27,11 +27,11 @@ export async function runLiberate() {
         // arc-liberate doesn't believe in exit codes.
         var last_line = execResult.stderr.split(/\r\n|\r|\n/).at(-1);
         if (last_line?.match(/^\s*DONE/)) {
-            vscode.window.showInformationMessage("arc liberate is happy.");
-            return;
+            vscode.window.showInformationMessage(`arc liberate is happy about ${path}.`);
+        } else {
+            vscode.window.showErrorMessage(`arc liberate failed: in ${path}:` + last_line);
+            LOG.appendLine(`arc liberate failed: ${execResult.stderr}`);
         }
-        vscode.window.showErrorMessage("arc liberate failed: " + last_line);
-        LOG.appendLine(`arc liberate failed: ${execResult.stderr}`);
     }
 }
 
