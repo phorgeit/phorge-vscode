@@ -1,4 +1,4 @@
-## [1.0.1] - November 2025
+## [1.0.2] - November 2025
 
 - Fix Arc-Liberate in multi-directory workspace
 - Fix Repo url
