@@ -1,3 +1,7 @@
+## next
+
+- Update Dictionary and mark it read-only
+
 ## [1.0.2] - November 2025
 
 - Fix Arc-Liberate in multi-directory workspace

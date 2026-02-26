@@ -2,7 +2,8 @@
     "dictionaryDefinitions": [
         {
             "name": "phorge",
-            "path": "./phorge-words.txt"
+            "path": "./phorge-words.txt",
+            "addWords": false
         }
     ],
     "dictionaries": [
