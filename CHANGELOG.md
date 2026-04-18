@@ -1,4 +1,4 @@
-## next
+## [1.0.3] - April 2026
 
 - Update Dictionary and mark it read-only
 

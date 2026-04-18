@@ -3,7 +3,7 @@
 	"displayName": "Phorge",
 	"description": "VSCode support for developing Phorge",
 	"publisher": "phorge",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"engines": {
 		"vscode": "^1.100.0"
 	},
@@ -57,7 +57,8 @@
 	"scripts": {
 		"vscode:prepublish": "npm run compile",
 		"compile": "tsc -p ./",
-		"package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/phorgeit/phorge-vscode/master --no-gitHubIssueLinking",
+		"package":
+"vsce package --baseImagesUrl https://raw.githubusercontent.com/phorgeit/phorge-vscode/master --no-gitHubIssueLinking",
 		"lint": "eslint src --ext ts",
 		"watch": "tsc -watch -p ./"
 	},
