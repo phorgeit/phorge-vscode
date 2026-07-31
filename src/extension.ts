@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import * as liberate from './arc_liberate';
 import * as spellcheck from './spellcheck';
+import * as quicknewfile from './quick_new_file';
 
 export function activate(context: vscode.ExtensionContext) {
 
@@ -14,6 +15,8 @@ export function activate(context: vscode.ExtensionContext) {
 	context.subscriptions.push(...liberate.setup(log));
 
 	spellcheck.register(context);
+	quicknewfile.register(context);
+
 }
 
 export function deactivate() { }

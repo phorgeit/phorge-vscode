@@ -3,7 +3,7 @@
 	"displayName": "Phorge",
 	"description": "VSCode support for developing Phorge",
 	"publisher": "phorge",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"engines": {
 		"vscode": "^1.100.0"
 	},
